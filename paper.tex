@@ -1,0 +1,350 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{float,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={A Disproof of the Conjecture of Dvořák, Moore, Seifrtová and Šámal on Extending Boundary Four-Colorings},
+  pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setcounter{tocdepth}{2}
+\title{A Disproof of the Conjecture of Dvo\v{r}\'ak, Moore, Seifrtov\'a and\\
+  \v{S}\'amal on Extending Boundary Four-Colorings}
+\author{Chengshuo Qiao\textsuperscript{a,1}, Zhijun Lu\textsuperscript{a,1},
+  Qirui Ying\textsuperscript{a,1}\\[0.3em]
+  {\small\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China}}
+\date{}
+
+\begin{document}
+\maketitle
+\begingroup
+  \renewcommand{\thefootnote}{\arabic{footnote}}
+  \footnotetext[1]{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}
+\endgroup
+
+\begin{abstract}
+In 2023, Dvo\v{r}\'ak, Moore, Seifrtov\'a and \v{S}\'amal conjectured that every viable four-coloring of
+the boundary of a plane near-Eulerian triangulation extends when deleting an independent set
+of internal vertices leaves a bipartite graph with sufficiently many well-separated faces of length
+at least six. Viability means that the boundary colors and the classes of a fixed three-coloring
+lift together to a closed walk in the triangular grid. In this paper, we disprove this conjecture
+for every even boundary length at least six. We construct a viable boundary coloring that forces
+all four colors around one internal vertex while the bipartite graph has arbitrarily many distant
+long faces. The boundary can be the only cycle up to any prescribed length in that graph. A
+second construction has a chordless boundary and at most two boundary neighbors at every
+internal vertex. For boundary length four we prove that every viable coloring extends whenever
+deleting an independent set of internal vertices leaves a bipartite graph.
+
+\smallskip
+\noindent\textit{Keywords:} Precoloring extension, near-Eulerian triangulation, four-coloring, planar graph
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\section{Introduction}
+In 2023, Dvo\v{r}\'ak, Moore, Seifrtov\'a and \v{S}\'amal~\cite{near}
+studied when a proper four-coloring of the boundary of a triangulated disk extends to every vertex.
+They found a necessary condition that depends only on the boundary coloring and a fixed
+three-coloring of the graph. Their Conjecture~4 asks whether sufficiently many distant
+faces in a certain bipartite subgraph make this condition sufficient. We state the
+condition and the conjecture below.
+
+\subsection{Boundary colorings and the triangular grid}
+All graphs are finite and simple. A plane near-Eulerian triangulation is a connected plane
+graph whose bounded faces are triangles and whose internal vertices have even degree. Throughout,
+the boundary of the outer face is a cycle \(C\). We consider an independent set \(U\subseteq
+V(G)\setminus V(C)\) such that \(H=G-U\) is bipartite, with the embedding inherited from \(G\). The
+distance between two faces of \(H\) is the minimum graph distance between vertices on their
+boundaries.
+
+Fix a proper three-coloring \(h\) of \(G\), called a hue. To describe which boundary colorings can
+extend, Dvo\v{r}\'ak, Moore, Seifrtov\'a, and \v{S}\'amal~\cite{near} use the triangular grid on \(\mathbb{Z}^2\) with steps
+\[
+ \pm(1,0),\qquad \pm(0,1),\qquad \pm(1,1).
+\]
+A grid point \((x,y)\) has hue \(x+y\bmod 3\) and color \((x\bmod 2,y\bmod 2)\). Identify the four available
+colors with \((\mathbb{Z}/2\mathbb{Z})^2\). A proper boundary coloring is viable if there is a map from \(V(C)\) to the
+grid that sends adjacent vertices to neighbors and preserves both hue and color. Viability is
+necessary for extension~\cite{near}. We recall the lifting argument in Section~\ref{sec:forcing}.
+
+\subsection{The conjecture and the counterexamples}
+Fix an even outer cycle length \(\ell\). Conjecture~4 of Dvo\v{r}\'ak et al.~\cite{near} asserts that there is a
+positive integer \(d\), depending only on \(\ell\), for which every viable coloring of \(C\) extends whenever
+\(H\) contains a set of \(d\) faces satisfying the following conditions.
+\begin{enumerate}
+ \item Each selected face has length at least six. No four-cycle of \(H\) separates a selected face
+       from the outer face.
+ \item Any two distinct selected faces are at distance at least \(d\). No closed walk of length less
+       than \(\ell\) separates both faces from the outer face.
+\end{enumerate}
+We show that no choice of \(d\) suffices once \(\ell\ge6\).
+
+\begin{theorem}\label{thm:main}
+For every even \(\ell\ge6\), every positive integer \(d\), and every integer \(M\ge\ell\), there
+are \(G,C,U,H\) as above with \(|E(C)|=\ell\) such that
+\begin{enumerate}
+ \item \(H\) has \(d\) bounded faces of length at least six at pairwise distance at least \(d\),
+ \item the only cycle in \(H\) of length at most \(M\) is \(C\), and
+ \item some viable four-coloring of \(C\) does not extend to \(G\).
+\end{enumerate}
+\end{theorem}
+
+The second assertion excludes every four-cycle in \(H\). Moreover, the edges of any closed
+walk of length less than \(\ell\) span a forest, since they cannot contain a cycle of length less than
+\(\ell\). A plane forest does not separate the plane. Thus Theorem~\ref{thm:main} supplies counterexamples
+satisfying both separation conditions in the conjecture.
+
+\section{A Sketch of the Proof}
+The obstruction to extension occupies just one face. Suppose that four consecutive vertices
+on its boundary are precolored with four different colors. Adding a vertex adjacent to those
+four vertices leaves that vertex without a color. To use this obstruction, we must keep the
+prescribed coloring viable, make the outer cycle have length \(\ell\), and create distant long faces
+without introducing short separating walks.
+
+In Section~\ref{sec:construction} we prescribe four different colors along a three-edge path by taking an explicit
+walk in the triangular grid. We put the long faces in concentric layers away from this path.
+Subdivision controls short cycles, and the layer indices give a lower bound on distances. In
+Section~\ref{sec:forcing} we move the obstructing path into the interior. Its colors are then forced by the
+displacement between its endpoints in the grid. The same grid description also explains why
+the obstruction disappears when \(\ell=4\).
+
+\section{Constructing the Long Faces}\label{sec:construction}
+We use the following disk in both constructions. For an even integer \(m\ge6\) and an integer
+\(h\ge1\), draw \(h+1\) concentric cycles of length \(m\), numbered \(0,\ldots,h\) from the outside. Number
+the vertices cyclically within each layer, and join vertices with the same index in consecutive
+layers. The graph is bipartite: the parity of the sum of the layer and the cyclic index gives a
+two-coloring. Deleting one vertex leaves every layer connected and leaves an edge between each
+pair of consecutive layers. Hence the graph is 2-connected.
+
+Fix an odd positive integer \(L\). Replace each edge outside the edge set of layer \(0\) by a path
+of length \(L\), with distinct internal vertices on different replacement paths. Odd subdivision
+preserves the two-coloring at the old vertices. The graph remains 2-connected: deleting an
+old vertex leaves the surviving portions of its incident paths attached to the rest, and deleting
+an internal vertex of one replacement path leaves its two ends connected around an original
+cycle. The outer cycle still has length \(m\). In the annulus between layers \(0\) and \(1\), each former
+quadrilateral has length \(1+3L\). In every deeper annulus its length is \(4L\).
+
+Figure~\ref{fig:layers} identifies the two face boundaries used in this length calculation.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.96]
+  \foreach \ring/\radius in {o/2.10,m/1.39,i/0.64} {
+    \foreach \k in {0,...,5} {
+      \coordinate (\ring\k) at ({60*\k}:\radius);
+    }
+  }
+  \fill[gray!25] (o0)--(o1)--(m1)--(m0)--cycle;
+  \fill[gray!25] (m2)--(m3)--(i3)--(i2)--cycle;
+  \foreach \ring in {o,m,i} {
+    \draw (\ring0)--(\ring1)--(\ring2)--(\ring3)--(\ring4)--(\ring5)--cycle;
+    \foreach \k in {0,...,5} {\fill (\ring\k) circle (1.25pt);}
+  }
+  \foreach \k in {0,...,5} {\draw (o\k)--(m\k)--(i\k);}
+  \node at (1.36,0.78) {\(F_0\)};
+  \node at (-0.87,0.5) {\(F_1\)};
+\end{tikzpicture}
+\caption{Three concentric layers before subdivision, shown for \(m=6\). An edge of the outer hexagon keeps
+length one. Every other edge becomes a path of length \(L\), so the shaded faces \(F_0,F_1\) acquire lengths \(1+3L\) and
+\(4L\), respectively.}
+\label{fig:layers}
+\end{figure}
+
+Assign height \(i\) to the vertices of layer \(i\), and interpolate along each replacement path. The
+height changes by at most one along an edge. Every vertex of a face in the \(i\)-th annulus has
+height in \([i,i+1]\). Consequently, faces from annuli with index difference at least \(d+2\) are at
+graph distance at least \(d+1\). This bound still holds if we attach a graph along the outer cycle
+and give all its vertices height zero.
+
+Once the bipartite plane graph \(H\) is built, we use the face construction of Dvo\v{r}\'ak et al.~\cite{near}.
+In each bounded face add one vertex adjacent to every vertex of its boundary. The boundaries
+are simple even cycles by 2-connectivity and bipartiteness. Thus each new vertex has even
+degree. Each internal vertex of \(H\) receives one new edge in each incident face, so its degree
+doubles. The resulting graph \(G\) is a near-Eulerian triangulation. The new vertices form an
+independent set \(U\), and the two parts of \(H\) and the set \(U\) may be given hues \(0,1,2\), respectively.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+In the disk construction take
+\[
+ m=2(M+\ell),\qquad h=d(d+2)+1,\qquad L=2M+1.
+\]
+Select one face in each annulus with index \(j(d+2)\), for \(1\le j\le d\). Each selected face has
+length \(4L\). Choose vertices \(s,t\) on layer \(0\) so that the two arcs between them, \(R\) and \(P\), have
+lengths \(\ell-3\) and \(m-\ell+3\), respectively. Draw a third \(s\)--\(t\) path \(B\) of length three outside
+the disk so that \(P\cup B\) bounds a face \(F\) and \(R\cup B\) is the outer cycle \(C\). All three paths have
+odd length. Hence the two-coloring extends across \(B\), and adjoining this path between distinct
+vertices preserves 2-connectivity. Both new vertices have height zero, so the lower bound on the
+distances between the selected faces still applies.
+
+Every cycle using an edge of a replacement path traverses all \(L>M\) edges of that path,
+because all its internal vertices have degree two in \(H\). Every other cycle is the union of two of
+\(R,P,B\). Their lengths are \(\ell,m,\) and \(m-\ell+6\). Only \(C\) has length at most \(M\).
+
+Now add the bounded-face vertices, choosing hue \(0\) for the part containing \(s\). To color \(B\)
+from \(s\) to \(t\), take the grid walk
+\begin{equation}\label{eq:walk}
+ (0,0),\quad(1,0),\quad(1,-1),\quad(2,-1).
+\end{equation}
+On \(R\) start with the same walk and traverse the last edge back and forth \(\frac{\ell-6}{2}\) times. The resulting
+walks agree at \(s,t\) and alternate between hues \(0\) and \(1\), as do both paths of \(H\). Their parity
+colors therefore give a viable coloring of \(C\). Along \(B\) the four colors are \((0,0),(1,0),(1,1),(0,1)\).
+The vertex added inside \(F\) is adjacent to all four, so the coloring cannot extend.
+\end{proof}
+
+\section{Forcing Four Colors on an Internal Path}\label{sec:forcing}
+The obstruction in Theorem~\ref{thm:main} has four precolored neighbors at one vertex. We next
+force the same four colors while restricting all internal vertices to at most two neighbors on the
+boundary.
+
+\begin{proposition}\label{prop:forcing}
+For every even \(\ell\ge6\) and every positive integer \(d\), there is a counterexample
+to Conjecture~4 with chordless outer cycle of length \(\ell\), in which each internal vertex has at most
+two neighbors on the outer cycle. The bipartite graph \(H\) contains no four-cycle, and no closed
+walk of length less than \(\ell\) separates even one of the selected faces from the outer face.
+\end{proposition}
+
+\begin{lemma}\label{lem:grid}
+Let \(G\) be a plane near-Eulerian triangulation with a fixed hue and a proper four-coloring.
+Given the image of one vertex with the prescribed hue and color, there is a unique grid
+homomorphism of \(G\) preserving both labels.
+\end{lemma}
+
+\begin{proof}
+We recall the argument of Dvo\v{r}\'ak et al.~\cite{near}. The steps of hue difference \(1\) are
+\[
+ E=\{(1,0),(0,1),(-1,-1)\}.
+\]
+Their parities are the three nonzero color differences. The steps of hue difference \(-1\) are their
+negatives. Hence the hue difference and color difference on an oriented edge prescribe a unique
+step. Reversing the edge negates this step. Around each triangular face all three hue differences
+have the same sign, and the color differences are pairwise distinct. The three prescribed steps
+sum to zero. For any simple cycle, sum the boundaries of the faces inside it with consistent
+orientations. Internal edge steps cancel, so the sum of the steps on the cycle is zero. Splitting
+a closed walk at repeated vertices and cancelling reversals gives the same conclusion for every
+closed walk. Thus the sum along a path from the initial vertex to any vertex \(v\) is independent
+of the chosen path. Adding that sum to the specified initial point gives the required image of
+\(v\), and each edge step is forced.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:forcing}]
+Embed four internally disjoint \(s\)--\(t\) paths as in Figure~\ref{fig:paths}. Give
+\(R,P,P'\) length three and \(B\) length \(\ell-3\). The outer cycle is \(R\cup B\). Into the faces bounded by
+\(R\cup P\) and \(P'\cup B\) insert disks of perimeters six and \(\ell\), respectively, identifying their outer cycles
+with the face boundaries. Use an odd subdivision length \(L>\ell\) in both disks. Take \(h=1\) in the
+first disk and \(h=d(d+2)+1\) in the second. Leave the face bounded by \(P\cup P'\) empty at this
+stage. The two-colorings agree on each common cycle after permuting colors if needed. After
+deletion of any vertex each piece stays connected and shares a surviving vertex with the rest,
+so \(H\) is 2-connected.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \coordinate (s) at (-3,0);
+  \coordinate (t) at (3,0);
+  \draw (s) .. controls (-1.3,1.75) and (1.3,1.75) .. node[midway,above] {\(R\)} (t);
+  \draw (s) .. controls (-1.3,0.68) and (1.3,0.68) .. node[midway,above] {\(P\)} (t);
+  \draw (s) .. controls (-1.3,-0.68) and (1.3,-0.68) .. node[midway,below] {\(P'\)} (t);
+  \draw (s) .. controls (-1.3,-1.75) and (1.3,-1.75) .. node[midway,below] {\(B\)} (t);
+  \fill (s) circle (1.45pt) node[left] {\(s\)};
+  \fill (t) circle (1.45pt) node[right] {\(t\)};
+\end{tikzpicture}
+\caption{Four internally disjoint paths. Disks occupy the regions between \(R,P\) and between \(P',B\). The middle
+region remains a face of the bipartite graph. Each arc represents an entire path.}
+\label{fig:paths}
+\end{figure}
+
+Choose the \(d\) long faces in the second disk as in Section~\ref{sec:construction}. Assign height zero outside that
+disk. Their pairwise distance exceeds \(d\). A cycle of length at most \(\ell\) cannot use a subdivided
+edge of either disk. It therefore uses two of the original four paths and has length at least
+six. In particular, \(H\) has no four-cycle. Each cycle of length strictly less than \(\ell\) is contained in
+\(R\cup P\cup P'\), since every cycle in the four-path graph using \(B\) has length exactly \(\ell\).
+
+Consider a closed walk of length less than \(\ell\). Every nonbridge edge of its traversed subgraph
+lies on a cycle in that subgraph, hence on a cycle of length less than \(\ell\). Its nonbridge edges
+consequently lie in \(R\cup P\cup P'\). A curve from the interior of any selected face to the outer face
+can stay inside the disk bounded by \(P'\cup B\) and then cross the interior of an edge of \(B\), avoiding
+\(R\cup P\cup P'\). Restoring bridge edges to the drawing cannot split a face, since a bridge is incident
+with the same face on both sides. The walk therefore fails to separate the selected face from
+the outer face.
+
+Add the bounded-face vertices. The face bounded by \(P\cup P'\) contains only \(s,t\) on the outer
+cycle. Every face meeting a disk perimeter in an edge contains just the two ends of that edge
+on the perimeter. All deeper faces miss the outer cycle. Thus each added vertex has at most
+two boundary neighbors. An internal vertex of \(P\) or \(P'\) has at most one boundary neighbor. A
+subdivision vertex has at most one neighbor on a disk perimeter since \(L>\ell\), and a vertex of a
+deeper layer has none. There are no edges between nonconsecutive boundary vertices: the four
+original paths have no such edge and the added disk paths have length greater than one.
+
+Give the part of \(H\) containing \(s\) hue zero and the other part hue one. From \(s\) to \(t\), start on
+each of \(R\) and \(B\) with the grid walk \eqref{eq:walk}. On \(B\) append \(\frac{\ell-6}{2}\) back-and-forth traversals of its last
+edge. These walks define a viable coloring. If it extended, Lemma~\ref{lem:grid} would give a grid map
+starting at \(s=(0,0)\). Its restriction to \(R\) fixes \(t=(2,-1)\). The three steps along \(P\) have the
+form \(a,-b,c\), where \(a,b,c\in E\). To achieve displacement \((2,-1)\) we need \(a+c=(2,-1)+b\). For
+\(b=(1,0)\) the right side has first coordinate three. For \(b=(-1,-1)\) it equals \((1,-2)\), whereas
+the only sum of two elements of \(E\) with second coordinate \(-2\) is \((-2,-2)\). Thus \(b=(0,1)\), and
+\(a+c=(2,0)\) forces \(a=c=(1,0)\). The vertices of \(P\) consequently have all four colors in \eqref{eq:walk}.
+Their common neighbor inside \(P\cup P'\) has no available color.
+\end{proof}
+
+\section{Boundary Length Four}
+When the outer cycle has length four, viability restricts the number of colors that can occur
+on it. We use this restriction to extend the boundary coloring directly, for every bipartite graph
+\(H=G-U\) allowed by the conjecture.
+
+\begin{proposition}
+Let \(G\) be a plane near-Eulerian triangulation with outer cycle \(C\) of length
+four, and let \(U\) be an independent set disjoint from \(C\) such that \(H=G-U\) is bipartite. Every
+viable coloring of \(C\) extends to \(G\).
+\end{proposition}
+
+\begin{proof}
+Give the two parts of \(H\) hues \(0,1\) and give \(U\) hue \(2\). This choice of hue is legitimate.
+A proper three-coloring of one bounded triangle determines the hue on every triangle across
+a shared edge. The bounded triangular faces of the disk are connected by such adjacencies,
+so every hue agrees with this one up to a permutation. Every permutation of three hues has
+the form \(h\mapsto\pm h+c\) modulo three. Negating grid points preserves their parity colors, and a
+translation by an even vector can add any constant to the hue without changing these colors.
+Viability is therefore invariant under this choice.
+
+If a coloring uses all four colors on \(C\), its successive differences in \((\mathbb{Z}/2\mathbb{Z})^2\) have the form
+\(a,b,a,b\), where \(a,b\) are distinct and nonzero. This follows because the four group elements sum
+to zero, so each pair of opposite edges has the same difference. Start at a vertex of hue zero. For
+\(r=a,b\), let \(u_r\) be the unique step in \(E\) of parity \(r\). The hues alternate on \(C\), so the displacement
+around it is \(2(u_a-u_b)\ne0\) in \(\mathbb{Z}^2\). A closed grid walk must have zero displacement. Hence a
+viable boundary coloring uses at most three colors.
+
+On the four-cycle, each vertex of one bipartition class is adjacent to both vertices of the
+other. Thus the two sets of boundary colors on the classes are disjoint. Retain the boundary
+coloring and give every other vertex of \(H\) any color used on its class. Give every vertex of \(U\) one
+color absent from \(C\). This colors \(G\) properly because \(H\) is bipartite and \(U\) is independent.
+\end{proof}
+
+\section*{Acknowledgement}
+This research was supported in part by the Youth Student Fundamental Research Funds of
+Shandong University.
+
+\section*{Declaration on the Use of Generative AI}
+We used ChatGPT to assist with the exploration of some proof strategies and calculations
+and with auxiliary tasks, including improving the organization and clarity of the manuscript
+and addressing some possible inconsistencies or gaps.
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{1}
+\bibitem{near} Z. Dvo\v{r}\'ak, B. Moore, M. Seifrtov\'a, and R. \v{S}\'amal,
+Precoloring extension in planar near-Eulerian-triangulations,
+\emph{European Journal of Combinatorics} \textbf{127} (2025), 104138.
+\href{https://doi.org/10.1016/j.ejc.2025.104138}{doi:10.1016/j.ejc.2025.104138}.
+\href{https://arxiv.org/abs/2312.13061v1}{arXiv:2312.13061v1} (2023).
+\end{thebibliography}
+
+\end{document}
