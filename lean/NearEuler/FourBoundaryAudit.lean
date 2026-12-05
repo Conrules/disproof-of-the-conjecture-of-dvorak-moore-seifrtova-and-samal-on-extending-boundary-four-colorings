@@ -1,0 +1,12 @@
+import NearEuler.FourBoundarySurface
+
+#print axioms NearEuler.grid_four_not_rainbow
+#print axioms NearEuler.viable_four_missing_color
+#print axioms NearEuler.four_boundary_extends
+#print axioms NearEuler.HueTriangleCover.hue_permutation
+#print axioms NearEuler.four_boundary_extends_of_bipartite_skeleton
+#print axioms NearEuler.circular_link_reachable_delete
+#print axioms NearEuler.SphericalPolygonMap.interior_faces_connected
+#print axioms NearEuler.SphericalPolygonMap.fourBoundaryTriangleCover
+#print axioms NearEuler.SphericalPolygonMap.four_boundary_extends
+
